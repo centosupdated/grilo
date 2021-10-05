@@ -3,15 +3,18 @@
 
 Name:           grilo
 Version:        0.3.6
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Content discovery framework
 
 License:        LGPLv2+
 URL:            https://wiki.gnome.org/Projects/Grilo
 Source0:        https://download.gnome.org/sources/grilo/%{release_version}/grilo-%{version}.tar.xz
 Patch0001:      0001-Include-file-to-build-docs-with-meson.patch
+# https://gitlab.gnome.org/GNOME/grilo/-/merge_requests/78
+Patch0002:      0002-net-Fix-TLS-cert-validation-not-being-done-for-any-n.patch
 
 BuildRequires:  meson
+BuildRequires:  git
 BuildRequires:  chrpath
 BuildRequires:  gnome-common
 BuildRequires:  intltool
@@ -45,7 +48,7 @@ This package contains the core library and elements, as well as
 general and API documentation.
 
 %prep
-%autosetup -p1
+%autosetup -p1 -S git
 
 %build
 %meson -Denable-gtk-doc=true
@@ -97,6 +100,11 @@ rm -f $RPM_BUILD_ROOT%{_bindir}/grilo-simple-playlist
 %{_datadir}/vala/
 
 %changelog
+* Wed Aug 25 2021 Bastien Nocera <bnocera@redhat.com> - 0.3.6-3
++ grilo-0.3.6-3
+- Fix TLS not being validated correctly
+- Resolves: rhbz#1997234
+
 * Sat Jul 28 2018 Victor Toso <victortoso@redhat.com> - 0.3.6-2
 - Switch to meson build system
 
